@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Favorite
@@ -23,6 +24,7 @@ import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material3.Card
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -124,109 +126,90 @@ fun DetailCocktailScreen(drinkId: String,
 }
 @Composable
 fun DetailCocktailScreen(modifier: Modifier, drink: Drink) {
-    Box(
-        Modifier.background(
-        brush = Brush.verticalGradient(
-            listOf(
-                colorResource(R.color.purple_500),
-                colorResource(R.color.purple_700)
-            )
-        ))
-            .fillMaxSize()) {
-        Column(
-            modifier = modifier.fillMaxWidth()
-                .padding(16.dp)
-                .verticalScroll(rememberScrollState())
-            ,
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            AsyncImage(
-                model = drink.strDrinkThumb,
-                "",
-                modifier = Modifier
-                    .width(200.dp)
-                    .height(200.dp)
-                    .clip(CircleShape)
-                    .border(
-                        1.dp,
-                        colorResource(R.color.teal_200),
-                        CircleShape
-                    )
-            )
+    Column(
+        modifier = modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+            .padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp)
+    ) {
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(24.dp)
+        ) {
+            Column {
+                AsyncImage(
+                    model = drink.strDrinkThumb,
+                    contentDescription = drink.strDrink,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(280.dp)
+                )
 
-//            Image(
-//                painterResource(R.drawable.cocktail),
-//                "",
-//                contentScale = ContentScale.FillBounds,
-//                modifier = Modifier
-//                    .width(200.dp)
-//                    .height(200.dp)
-//                    .clip(CircleShape)
-//                    .border(
-//                        1.dp,
-//                        colorResource(R.color.teal_200),
-//                        CircleShape
-//                    )
-//            )
-            Text(drink.strDrink ?: "",
-                fontSize = 40.sp,
-                color = colorResource(R.color.white))
-            Row(
-                horizontalArrangement = Arrangement.SpaceEvenly,
-                modifier = Modifier.fillMaxWidth()
+                Column(
+                    modifier = Modifier.padding(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Text(
+                        text = drink.strDrink ?: "",
+                        style = MaterialTheme.typography.headlineSmall
+                    )
+
+                    Text(
+                        text = drink.strCategory ?: "Unknown category",
+                        color = MaterialTheme.colorScheme.primary,
+                        style = MaterialTheme.typography.bodyMedium
+                    )
+
+                    Text(
+                        text = drink.strAlcoholic ?: "Unknown",
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+
+                    Text(
+                        text = drink.strGlass ?: "Unknown glass",
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+            }
+        }
+
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(20.dp)
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-//                Text("Other / Unknown")
-//                Text("Non alcoholic")
-                CategoryView(Category.OTHER)
-                CategoryView(Category.NON_ALCOHOLIC)
+                Text("Ingredients", style = MaterialTheme.typography.titleMedium)
+
+                if (!drink.strIngredient1.isNullOrBlank()) Text(drink.strIngredient1!!)
+                if (!drink.strIngredient2.isNullOrBlank()) Text(drink.strIngredient2!!)
+                if (!drink.strIngredient3.isNullOrBlank()) Text(drink.strIngredient3!!)
+                if (!drink.strIngredient4.isNullOrBlank()) Text(drink.strIngredient4!!)
+                if (!drink.strIngredient5.isNullOrBlank()) Text(drink.strIngredient5!!)
             }
-            Text(
-                "Cocktail glass",
-                color = colorResource(R.color.grey)
-            ) // Kind of glass
-            Card() {
-                Column(
-                    Modifier.padding(16.dp)
-                        .fillMaxWidth()) {
-                    Text(stringResource(R.string.igrendient),
-                        fontSize = 20.sp,
-                        fontWeight = FontWeight.Bold)
-                    Text("Coca-cola")
-                    Text("Lemon juice")
-                    Text("Lemon juice")
-                    Text("Lemon juice")
-                    Text("Lemon juice")
-                    Text("Lemon juice")
-                    Text("Lemon juice")
-                    Text("Lemon juice")
-                    Text("Lemon juice")
-                    Text("Lemon juice")
-                    Text("Lemon juice")
-                    Text("Lemon juice")
-                    Text("Lemon juice")
-                    Text("Lemon juice")
-                    Text("Lemon juice")
-                    Text("Lemon juice")
-                    Text("Lemon juice")
-                    Text("Lemon juice")
-                    Text("Lemon juice")
-                    Text("Lemon juice")
-                }
-            }
-            Card() {
-                Column(
-                    Modifier.padding(16.dp)
-                        .fillMaxWidth()) {
-                    Text(stringResource(R.string.preparation),
-                        fontSize = 20.sp,
-                        fontWeight = FontWeight.Bold)
-                    Text("Take a glass, pourthe coke in the glass, then you take 7 drops of lemon juice")
-                }
+        }
+
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(20.dp)
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                Text("Instructions", style = MaterialTheme.typography.titleMedium)
+                Text(drink.strInstructions ?: "No instructions")
             }
         }
     }
 }
-
 @Composable
 fun DetailCocktailTopButton(drink: Drink?) {
     val context = LocalContext.current

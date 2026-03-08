@@ -50,19 +50,34 @@ fun CategoriesScreen(modifier: Modifier, onComposing: (AppBarState) -> Unit) {
         })
     }
     categories.value?.let { list ->
-        LazyColumn(modifier
-            .padding(horizontal = 16.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            items(list){ category ->
-                Card(Modifier.clickable {
-                    val intent = Intent(context, DrinksActivity::class.java)
-                    intent.putExtra(DrinksActivity.CATEGORY, category.strCategory)
-                    context.startActivity(intent)
-                }) {
-                    Text("${category.strCategory}",
-                        Modifier
-                            .padding(8.dp)
-                            .fillMaxWidth())
+        LazyColumn(
+            modifier = modifier.padding(horizontal = 16.dp, vertical = 12.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            items(list) { category ->
+                Card(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable {
+                            val intent = Intent(context, DrinksActivity::class.java)
+                            intent.putExtra(DrinksActivity.CATEGORY, category.strCategory)
+                            context.startActivity(intent)
+                        },
+                    shape = androidx.compose.foundation.shape.RoundedCornerShape(20.dp)
+                ) {
+                    androidx.compose.foundation.layout.Column(
+                        modifier = Modifier.padding(20.dp)
+                    ) {
+                        Text(
+                            text = category.strCategory ?: "",
+                            style = androidx.compose.material3.MaterialTheme.typography.titleMedium
+                        )
+                        Text(
+                            text = "Découvrir les cocktails de cette catégorie",
+                            style = androidx.compose.material3.MaterialTheme.typography.bodyMedium,
+                            color = androidx.compose.material3.MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
                 }
             }
         }

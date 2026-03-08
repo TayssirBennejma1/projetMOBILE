@@ -2,9 +2,12 @@ package fr.janowski.thegreatestcocktailapp.screens
 
 import android.content.Intent
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -54,20 +57,41 @@ fun FavoritesScreen(modifier: Modifier, onComposing: (AppBarState) -> Unit) {
     }
     LazyColumn(modifier) {
         items(favorites.value) { item ->
-            Card(Modifier.clickable {
-                val intent = Intent(context, DetailCocktailActivity::class.java)
-                intent.putExtra(DetailCocktailActivity.DRINKID, item.idDrink)
-                context.startActivity(intent)
-            }) {
-                Row {
+            Card(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable {
+                        val intent = Intent(context, DetailCocktailActivity::class.java)
+                        intent.putExtra(DetailCocktailActivity.DRINKID, item.idDrink)
+                        context.startActivity(intent)
+                    },
+                shape = androidx.compose.foundation.shape.RoundedCornerShape(20.dp)
+            ) {
+                Row(
+                    modifier = Modifier.padding(12.dp),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
                     AsyncImage(
                         model = item.strDrinkThumb,
-                        "",
-                        Modifier.width(80.dp)
-                            .height(80.dp)
-                            .clip(CircleShape)
+                        contentDescription = item.strDrink,
+                        modifier = Modifier
+                            .width(84.dp)
+                            .height(84.dp)
+                            .clip(androidx.compose.foundation.shape.RoundedCornerShape(16.dp))
                     )
-                    Text(item.strDrink ?: "")
+                    androidx.compose.foundation.layout.Column(
+                        modifier = Modifier.padding(vertical = 8.dp)
+                    ) {
+                        Text(
+                            text = item.strDrink ?: "",
+                            style = androidx.compose.material3.MaterialTheme.typography.titleMedium
+                        )
+                        Text(
+                            text = "Saved cocktail",
+                            style = androidx.compose.material3.MaterialTheme.typography.bodyMedium,
+                            color = androidx.compose.material3.MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
                 }
             }
         }

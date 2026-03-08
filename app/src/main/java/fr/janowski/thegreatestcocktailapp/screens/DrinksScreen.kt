@@ -56,29 +56,50 @@ fun DrinksScreen(modifier: Modifier, category: String) {
     }
 
     drinks.value?.let { drinks ->
-        LazyColumn(modifier
-            .padding(horizontal = 16.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            items(drinks){ drink ->
-                Card(Modifier.clickable {
-                    val intent = Intent(context, DetailCocktailActivity::class.java)
-                    intent.putExtra(DetailCocktailActivity.DRINKID, drink.idDrink)
-                    context.startActivity(intent)
-                }) {
-                    Row() {
+        LazyColumn(
+            modifier = modifier.padding(horizontal = 16.dp, vertical = 12.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            items(drinks) { drink ->
+                Card(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable {
+                            val intent = Intent(context, DetailCocktailActivity::class.java)
+                            intent.putExtra(DetailCocktailActivity.DRINKID, drink.idDrink)
+                            context.startActivity(intent)
+                        },
+                    shape = androidx.compose.foundation.shape.RoundedCornerShape(20.dp)
+                ) {
+                    Row(
+                        modifier = Modifier.padding(12.dp),
+                        horizontalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
                         AsyncImage(
                             model = drink.strDrinkThumb,
-                            "",
-                            Modifier.width(80.dp)
-                                .height(80.dp)
-                                .clip(CircleShape)
+                            contentDescription = drink.strDrink,
+                            modifier = Modifier
+                                .width(84.dp)
+                                .height(84.dp)
+                                .clip(androidx.compose.foundation.shape.RoundedCornerShape(16.dp))
                         )
-                        Text("${drink.strDrink}",
-                            Modifier
-                                .padding(8.dp)
-                                .fillMaxWidth())
-                    }
 
+                        androidx.compose.foundation.layout.Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(vertical = 8.dp)
+                        ) {
+                            Text(
+                                text = drink.strDrink ?: "",
+                                style = androidx.compose.material3.MaterialTheme.typography.titleMedium
+                            )
+                            Text(
+                                text = "Tap to view details",
+                                style = androidx.compose.material3.MaterialTheme.typography.bodyMedium,
+                                color = androidx.compose.material3.MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                    }
                 }
             }
         }

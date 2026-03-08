@@ -44,6 +44,9 @@ import fr.janowski.thegreatestcocktailapp.screens.FavoritesScreen
 import fr.janowski.thegreatestcocktailapp.ui.theme.TheGreatestCocktailAppTheme
 import retrofit2.Call
 import retrofit2.Response
+import androidx.compose.material3.CenterAlignedTopAppBar
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.TopAppBarDefaults
 
 data class TabBarItem(
     val title: String,
@@ -84,11 +87,21 @@ class MainActivity : ComponentActivity() {
             TheGreatestCocktailAppTheme {
                 Scaffold(modifier = Modifier.fillMaxSize(),
                     topBar = {
-                        TopAppBar({
-                            Text(appBarState.value.title)
-                        }, actions = {
-                            appBarState.value.actions?.invoke(this)
-                        })
+                        androidx.compose.material3.CenterAlignedTopAppBar(
+                            title = {
+                                Text(
+                                    text = appBarState.value.title,
+                                    style = MaterialTheme.typography.titleLarge
+                                )
+                            },
+                            colors = androidx.compose.material3.TopAppBarDefaults.centerAlignedTopAppBarColors(
+                                containerColor = MaterialTheme.colorScheme.background,
+                                titleContentColor = MaterialTheme.colorScheme.onBackground
+                            ),
+                            actions = {
+                                appBarState.value.actions?.invoke(this)
+                            }
+                        )
                     },
                     bottomBar = { BottomAppBar(tabItems, navController) }
                 ) { innerPadding ->
